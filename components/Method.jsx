@@ -6,8 +6,7 @@ export function Problem() {
     <>
       <SlideTitle>Học sinh sẽ trả lời đúng?</SlideTitle>
       <p className="data-intro">
-        Knowledge Tracing dùng chuỗi (câu hỏi, khái niệm, đúng/sai) để dự đoán
-        xác suất trả lời đúng ở lượt tiếp theo.
+        Mỗi lượt trong lịch sử L gồm câu hỏi (q), khái niệm (c) và kết quả (r = 1 nếu đúng, 0 nếu sai).
       </p>
       <ol className="timeline" aria-label="Chuỗi lượt làm bài của một học sinh">
         {historyRows.map(([question, topic, correct], index) => (
@@ -36,16 +35,23 @@ export function Problem() {
       </ol>
       <dl className="prediction-types">
         <div>
-          <dt>Theo câu hỏi</dt>
+          <dt>Input · Dữ liệu đầu vào</dt>
           <dd>
-            Ví dụ minh họa · P(đúng câu A) = <strong>0,62</strong>.
+            Lịch sử <strong>L</strong> từ lượt 1 đến t và bài tập ở lượt t + 1.
+          </dd>
+          <dd>
+            Dùng cặp <strong>(q<sub>t+1</sub>, c<sub>t+1</sub>)</strong>
+            {" "}hoặc chỉ dùng khái niệm <strong>c<sub>t+1</sub></strong>.
           </dd>
         </div>
         <div>
-          <dt>Theo khái niệm</dt>
+          <dt>Output · Xác suất trả lời đúng</dt>
           <dd>
-            Xác suất làm đúng một câu về <strong>phân số</strong>.
+            <strong className="prediction-formula">
+              ŷ<sub>t+1</sub> = P(r<sub>t+1</sub> = 1 | L, q<sub>t+1</sub>, c<sub>t+1</sub>) ∈ [0, 1]
+            </strong>
           </dd>
+          <dd>Ví dụ minh họa · Xác suất làm đúng câu A là <strong>0,62</strong>.</dd>
         </div>
       </dl>
       <p className="takeaway">
