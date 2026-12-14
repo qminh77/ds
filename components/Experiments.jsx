@@ -1,4 +1,4 @@
-import { SlideTitle } from "./UI";
+import { SlideTitle, RollingNumber } from "./UI";
 import { ablations, num, scoreParts, sign, studies } from "../lib/research";
 
 export function Results({ task }) {
@@ -115,7 +115,9 @@ export function Ablation() {
               style={{ "--i": index }}
             >
               <span>{name}</span>
-              <strong>{sign(delta)}</strong>
+              <strong>
+                <RollingNumber>{sign(delta)}</RollingNumber>
+              </strong>
               <div className="ablation-track" aria-hidden="true">
                 <i style={{ width: (delta / max) * 100 + "%" }} />
               </div>
