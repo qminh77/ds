@@ -132,3 +132,59 @@ export function Ablation() {
     </>
   );
 }
+
+const ticks = [0.66, 0.7, 0.75, 0.8];
+const place = (auc) =>
+  ((auc - ticks[0]) / (ticks[ticks.length - 1] - ticks[0])) * 100 + "%";
+
+export function BranchComparison() {
+  return (
+    <>
+      <SlideTitle>Tổ hợp nào cho AUC cao nhất?</SlideTitle>
+      <figure className="branch-plot">
+        <figcaption>
+          Q · Cùng câu hỏi　 C · Cùng khái niệm　 D · Toàn bộ lịch sử
+        </figcaption>
+        {["ASSIST09", "EdNet"].map((dataset, index) => {
+          const best = Math.max(...ablations.map((row) => row[index + 1]));
+          return (
+            <section key={dataset} aria-label={dataset}>
+              <h2>{dataset}</h2>
+              <div className="branch-row branch-axis">
+                <span>Nhánh</span>
+                <div>
+                  {ticks.map((tick) => (
+                    <span key={tick} style={{ left: place(tick) }}>
+                      {tick.toFixed(2).replace(".", ",")}
+                    </span>
+                  ))}
+                </div>
+                <span>AUC</span>
+              </div>
+              {ablations.map((row, i) => {
+                const score = row[index + 1];
+                return (
+                  <div
+                    key={row[0]}
+                    className="branch-row"
+                    data-best={score === best}
+                    style={{ "--i": i }}
+                  >
+                    <span>{row[0]}</span>
+                    <div className="branch-line" aria-hidden="true">
+                      <i style={{ left: place(score) }} />
+                    </div>
+                    <span>{num(score)}</span>
+                  </div>
+                );
+              })}
+            </section>
+          );
+        })}
+      </figure>
+      <p className="takeaway">
+        Q+C+D đứng đầu trên cả hai bộ dữ liệu. Khi chỉ dùng một nhánh, D đạt AUC cao nhất.
+      </p>
+    </>
+  );
+}
