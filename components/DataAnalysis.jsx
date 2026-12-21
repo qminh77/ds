@@ -1,4 +1,4 @@
-import { SlideTitle } from "./UI";
+import { SlideTitle, RollingNumber } from "./UI";
 import data from "../lib/assist09.json";
 
 const format = (n) => n.toLocaleString("vi-VN");
@@ -21,11 +21,15 @@ export function Collection() {
       <dl className="data-summary file-stats">
         <div style={{ "--i": 0 }}>
           <dt>Bản ghi đã đọc</dt>
-          <dd>{format(data.raw)}</dd>
+          <dd>
+            <RollingNumber>{format(data.raw)}</RollingNumber>
+          </dd>
         </div>
         <div style={{ "--i": 1 }}>
           <dt>Cột dữ liệu</dt>
-          <dd>{data.columns}</dd>
+          <dd>
+            <RollingNumber>{data.columns}</RollingNumber>
+          </dd>
         </div>
         <div style={{ "--i": 2 }}>
           <dt>Mã hóa CSV</dt>
@@ -78,7 +82,9 @@ export function Cleaning() {
       <SlideTitle>Từ bản ghi đến chuỗi tương tác</SlideTitle>
       <div className="data-process">
         <div>
-          <strong>{format(data.raw)}</strong>
+          <strong>
+            <RollingNumber>{format(data.raw)}</RollingNumber>
+          </strong>
           <span>Dòng trong CSV</span>
         </div>
         <div className="data-filter">
@@ -86,7 +92,9 @@ export function Cleaning() {
           <br />− {format(data.missing)} dòng thiếu <code>skill_id</code>
         </div>
         <div>
-          <strong>{format(data.total)}</strong>
+          <strong>
+            <RollingNumber>{format(data.total)}</RollingNumber>
+          </strong>
           <span>Lượt sau làm sạch</span>
         </div>
       </div>
@@ -121,7 +129,9 @@ export function Statistics() {
         {stats.map(([label, value], i) => (
           <div key={label} style={{ "--i": i }}>
             <dt>{label}</dt>
-            <dd>{format(value)}</dd>
+            <dd>
+              <RollingNumber>{format(value)}</RollingNumber>
+            </dd>
           </div>
         ))}
       </dl>
@@ -158,7 +168,12 @@ export function Labels() {
               <div>
                 <i style={{ width: percent + "%" }} />
               </div>
-              <strong>{format(Number(percent.toFixed(1)))}%</strong>
+              <strong>
+                <RollingNumber>
+                  {format(Number(percent.toFixed(1)))}
+                </RollingNumber>
+                %
+              </strong>
               <small>{format(count)} lượt</small>
             </div>
           );

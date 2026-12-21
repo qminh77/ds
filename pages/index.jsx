@@ -1,4 +1,6 @@
 import Head from "next/head";
+import { flushSync } from "react-dom";
+import SignalField from "../components/SignalField";
 import { useEffect, useRef, useState } from "react";
 import { Overview, Conclusion } from "../components/Overview";
 import { Problem, Architecture, FRU } from "../components/Method";
@@ -201,15 +203,30 @@ export default function Home() {
     setPosition({ active: slideFromHash(), direction: 1 });
     setFullscreenEnabled(Boolean(document.fullscreenEnabled));
 
+    let transition;
     function onHash() {
       const next = slideFromHash();
-      setPosition((previous) => ({
-        active: next,
-        direction: next < previous.active ? -1 : 1,
-      }));
-      stage.current.scrollTop = 0;
-      if (stage.current.contains(document.activeElement)) {
-        stage.current.focus({ preventScroll: true });
+      const direction = next < Number(stage.current.dataset.index) ? -1 : 1;
+      function showSlide() {
+        if (!stage.current || slideFromHash() !== next) return;
+        flushSync(() => setPosition({ active: next, direction }));
+        stage.current.scrollTop = 0;
+        if (stage.current.contains(document.activeElement)) {
+          stage.current.focus({ preventScroll: true });
+        }
+      }
+      transition?.skipTransition();
+      if (
+        document.startViewTransition &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        transition = document.startViewTransition(showSlide);
+        // Rapid navigation can cancel a snapshot before it is ready.
+        transition.ready.catch((error) => {
+          if (error.name !== "AbortError") console.error(error);
+        });
+      } else {
+        showSlide();
       }
     }
     function onFullscreen() {
@@ -251,6 +268,7 @@ export default function Home() {
     document.addEventListener("fullscreenchange", onFullscreen);
     document.addEventListener("keydown", onKey);
     return () => {
+      transition?.skipTransition();
       window.removeEventListener("hashchange", onHash);
       document.removeEventListener("fullscreenchange", onFullscreen);
       document.removeEventListener("keydown", onKey);
@@ -274,10 +292,12 @@ export default function Home() {
       <div className={dark ? "deck dark" : "deck"}>
         <main
           className="stage"
+          data-index={active}
           ref={stage}
           tabIndex={-1}
           aria-labelledby="slide-title"
         >
+          {dark && <SignalField key={active} />}
           <section
             className="slide"
             data-id={slides[active].id}
