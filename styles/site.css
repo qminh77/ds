@@ -89,11 +89,11 @@ a:focus-visible {
   width: min(100%, 1720px);
   margin: auto;
   padding: clamp(24px, 4.5vh, 64px) var(--gutter);
-  --enter-x: 26px;
+  --enter-x: 12px;
   --ease-out: cubic-bezier(0.2, 0.74, 0.2, 1);
 }
 .slide[data-direction="-1"] {
-  --enter-x: -26px;
+  --enter-x: -12px;
 }
 
 @keyframes slide-in {
@@ -105,7 +105,7 @@ a:focus-visible {
 @keyframes lift {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 10px, 0);
   }
 }
 @keyframes sweep {
@@ -755,7 +755,7 @@ figcaption {
 
 @media (prefers-reduced-motion: no-preference) {
   .slide-title {
-    animation: slide-in 460ms var(--ease-out) both;
+    animation: slide-in 380ms var(--ease-out) both;
   }
   .cover h1 {
     animation: cover-title 780ms var(--ease-out) both;
@@ -1196,7 +1196,7 @@ figcaption {
   }
 }
 
-/* A named stage lets navigation stay live during the directional data wipe. */
+/* A named stage lets navigation stay live during the slide transition. */
 .stage {
   position: relative;
   isolation: isolate;
@@ -1243,21 +1243,10 @@ figcaption {
     transform: translateY(-75%);
   }
 }
-@keyframes data-wipe {
-  from {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-  45% {
-    clip-path: polygon(52% 0, 100% 0, 100% 100%, 42% 100%);
-  }
+@keyframes stage-out {
   to {
-    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
-  }
-}
-@keyframes rewind {
-  to {
-    transform: translateX(-8%);
     opacity: 0;
+    transform: translateX(var(--exit-x));
   }
 }
 @keyframes scan-image {
@@ -1301,30 +1290,29 @@ figcaption {
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* Keep the new stage live underneath a single fading snapshot. */
   ::view-transition-group(stage) {
-    animation-duration: 360ms;
+    animation-duration: 300ms;
   }
-  ::view-transition-old(stage),
-  ::view-transition-new(stage) {
+  ::view-transition-new(stage),
+  ::view-transition-old(stage) {
     mix-blend-mode: normal;
     animation: none;
   }
   ::view-transition-old(stage) {
+    --exit-x: -14px;
     z-index: 1;
-    animation: data-wipe 360ms cubic-bezier(0.47, 0, 0.22, 1) both;
+    animation: stage-out 300ms cubic-bezier(0.32, 0, 0.18, 1) both;
   }
   :root:has(.slide[data-direction="-1"])::view-transition-old(stage) {
-    animation: rewind 260ms ease-out both;
+    --exit-x: 14px;
   }
   .reel {
     animation: resolve-digits 690ms cubic-bezier(0.17, 0.73, 0.22, 1)
       calc(290ms + 42ms * var(--place)) both;
   }
   .section-label {
-    animation: slide-in 440ms var(--ease-out) 150ms both;
-  }
-  .slide-title {
-    animation-delay: 180ms;
+    animation: slide-in 380ms var(--ease-out) both;
   }
   .flow li::after {
     animation: traverse 460ms var(--ease-out) calc(300ms + var(--i) * 240ms)
