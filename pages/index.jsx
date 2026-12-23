@@ -1,3 +1,4 @@
+import { morphLayers } from "../lib/morph";
 import Head from "next/head";
 import { flushSync } from "react-dom";
 import SignalField from "../components/SignalField";
@@ -220,7 +221,12 @@ export default function Home() {
         document.startViewTransition &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
-        transition = document.startViewTransition(showSlide);
+        const previous = morphLayers(stage.current);
+        transition = document.startViewTransition(() => {
+          if (!stage.current || slideFromHash() !== next) return;
+          showSlide();
+          morphLayers(stage.current, previous);
+        });
         // Rapid navigation can cancel a snapshot before it is ready.
         transition.ready.catch((error) => {
           if (error.name !== "AbortError") console.error(error);

@@ -1243,11 +1243,9 @@ figcaption {
     transform: translateY(-75%);
   }
 }
-@keyframes stage-out {
-  to {
-    opacity: 0;
-    transform: translateX(var(--exit-x));
-  }
+@keyframes replace-copy {
+  0%, 50% { opacity: 0; }
+  100% { opacity: 1; }
 }
 @keyframes scan-image {
   from {
@@ -1290,22 +1288,42 @@ figcaption {
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* Keep the new stage live underneath a single fading snapshot. */
+  /* Preserve native geometry keyframes for every shared element. */
+  ::view-transition-group(*) {
+    animation-duration: 540ms;
+    animation-timing-function: cubic-bezier(0.32, 0, 0.14, 1);
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: inherit;
+    animation-timing-function: inherit;
+  }
+  ::view-transition-group(root),
   ::view-transition-group(stage) {
-    animation-duration: 300ms;
+    animation-duration: 360ms;
   }
-  ::view-transition-new(stage),
-  ::view-transition-old(stage) {
-    mix-blend-mode: normal;
-    animation: none;
+  ::view-transition-old(morph-visual),
+  ::view-transition-new(morph-visual) {
+    height: 100%;
+    object-fit: fill;
   }
-  ::view-transition-old(stage) {
-    --exit-x: -14px;
-    z-index: 1;
-    animation: stage-out 300ms cubic-bezier(0.32, 0, 0.18, 1) both;
+  ::view-transition-old(.chart-bar),
+  ::view-transition-new(.chart-bar) {
+    height: 100%;
+    object-fit: fill;
   }
-  :root:has(.slide[data-direction="-1"])::view-transition-old(stage) {
-    --exit-x: 14px;
+  ::view-transition-old(.changed-text) {
+    animation: replace-copy 540ms ease-in-out reverse both;
+  }
+  ::view-transition-new(.changed-text) {
+    animation: replace-copy 540ms ease-in-out both;
+  }
+  /* Shared layers must start at their final layout, without a second entrance. */
+  .slide [data-matched]:not(.figure-architecture img),
+  .slide [data-shared-study],
+  .slide [data-matched] .reel,
+  .slide [data-matched] > strong {
+    animation: none !important;
   }
   .reel {
     animation: resolve-digits 690ms cubic-bezier(0.17, 0.73, 0.22, 1)

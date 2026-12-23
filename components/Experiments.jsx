@@ -51,7 +51,7 @@ export function Results({ task }) {
           <span>Δ ACC</span>
         </div>
         {rows.map(({ name, auc, acc }, index) => (
-          <div className="result-row" key={name} style={{ "--i": index }}>
+          <div className="result-row" data-study={name} key={name} style={{ "--i": index }}>
             <span className="dataset">{name}</span>
             <div className="result-track" aria-hidden="true">
               <i className="zero" style={{ left: position(0) + "%" }} />
@@ -112,6 +112,7 @@ export function Ablation() {
             <div
               key={name}
               className="ablation-result"
+              data-study={name}
               style={{ "--i": index }}
             >
               <span>{name}</span>
