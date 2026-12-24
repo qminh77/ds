@@ -1396,3 +1396,18 @@ figcaption {
     display: none;
   }
 }
+
+.prediction-types sub {
+  font-size: 0.68em;
+  line-height: 0;
+}
+.prediction-formula {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .slide .prediction-types {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
