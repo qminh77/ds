@@ -1411,3 +1411,78 @@ figcaption {
     gap: 16px;
   }
 }
+
+.branch-plot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5vw;
+  margin: 2vh 0 0;
+}
+.branch-plot figcaption {
+  grid-column: 1 / -1;
+  font-size: clamp(14px, 1.45vw, 24px);
+  color: var(--muted);
+}
+.branch-plot h2 {
+  margin: 3vh 0 1vh;
+  font-size: clamp(21px, 2vw, 36px);
+}
+.branch-row {
+  display: grid;
+  grid-template-columns: 6ch 1fr 6ch;
+  gap: 1.6em;
+  align-items: center;
+  min-height: clamp(29px, 4.7vh, 56px);
+  font: 500 clamp(14px, 1.35vw, 24px) var(--mono);
+}
+.branch-row > div {
+  position: relative;
+}
+.branch-row > span:last-child {
+  text-align: right;
+}
+.branch-axis {
+  color: var(--muted);
+}
+.branch-axis div span,
+.branch-line i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.8em;
+}
+.branch-line {
+  height: 2px;
+  background: var(--line);
+}
+.branch-line i {
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.branch-row[data-best="true"] {
+  color: var(--accent);
+  font-weight: 800;
+}
+.branch-row[data-best="true"] i {
+  background: var(--accent);
+  box-shadow: 0 0 0 0.32em var(--soft);
+  width: 1.1em;
+  height: 1.1em;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .branch-row:not(.branch-axis) {
+    animation: lift 430ms var(--ease-out) calc(120ms + 55ms * var(--i)) both;
+  }
+}
+@media (max-width: 800px) {
+  .branch-plot {
+    grid-template-columns: 1fr;
+  }
+  .branch-row {
+    min-height: 28px;
+    gap: 1em;
+    font-size: 13px;
+  }
+}

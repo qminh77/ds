@@ -5,7 +5,7 @@ import SignalField from "../components/SignalField";
 import { useEffect, useRef, useState } from "react";
 import { Overview, Conclusion } from "../components/Overview";
 import { Problem, Architecture, FRU } from "../components/Method";
-import { Results, Ablation } from "../components/Experiments";
+import { Results, Ablation, BranchComparison } from "../components/Experiments";
 import {
   RelatedWork,
   Baselines,
@@ -102,6 +102,12 @@ const slides = [
     View: Results,
     reference: "Bài báo gốc · Bảng 1, tr. 267",
     options: { task: "concept" },
+  },
+  {
+    id: "so-sanh-nhanh",
+    title: "So sánh các tổ hợp nhánh",
+    View: BranchComparison,
+    reference: "Bài báo gốc · Bảng 3, tr. 268",
   },
   {
     id: "ablation",
